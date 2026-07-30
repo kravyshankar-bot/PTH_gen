@@ -254,7 +254,7 @@ function StepIntro({ onNext, isStrategic }) {
       >
         Every campaign this season will ask you to pick the champion. We're asking the
         harder question. Six clubs have owned the Premier League era. Two of them will miss
-        the top four this year. Pick the one that falls. Place your call. Join us in May.
+        the top four this year. Pick the one that falls. Place your call. Join us in May 2027.
       </p>
 
       <div
@@ -472,7 +472,7 @@ function StepRound({ champion, value, onChange, onNext, onBack }) {
         Where does <span style={{ fontStyle: 'italic', color: C.amber }}>{c?.name}</span> finish?
       </h2>
       <p style={{ fontFamily: fontBody, color: C.muted, marginBottom: 36 }}>
-        The further down you call them, the louder the toast in May. Tiebreaker on final position.
+        The further down you call them, the louder the toast in May 2027. Tiebreaker on final position.
       </p>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -538,27 +538,20 @@ function StepQualifier({ profile, setProfile, qual, setQual, onNext, onBack }) {
     profile.email &&
     Object.keys(qual).length === QUALIFIERS.length;
 
-  const Input = ({ k, placeholder, type = 'text' }) => (
-    <input
-      type={type}
-      value={profile[k] || ''}
-      onChange={(e) => setProfile({ ...profile, [k]: e.target.value })}
-      placeholder={placeholder}
-      style={{
-        background: C.surface,
-        border: `1px solid ${C.border}`,
-        color: C.text,
-        padding: '14px 16px',
-        fontFamily: fontBody,
-        fontSize: 14,
-        width: '100%',
-        outline: 'none',
-        borderRadius: 2,
-      }}
-      onFocus={(e) => (e.target.style.borderColor = C.amber)}
-      onBlur={(e) => (e.target.style.borderColor = C.border)}
-    />
-  );
+  const inputStyle = {
+    background: C.surface,
+    border: `1px solid ${C.border}`,
+    color: C.text,
+    padding: '14px 16px',
+    fontFamily: fontBody,
+    fontSize: 14,
+    width: '100%',
+    outline: 'none',
+    borderRadius: 2,
+  };
+
+  const onInputFocus = (e) => (e.target.style.borderColor = C.amber);
+  const onInputBlur = (e) => (e.target.style.borderColor = C.border);
 
   return (
     <div style={{ maxWidth: 720, margin: '0 auto' }}>
@@ -578,12 +571,44 @@ function StepQualifier({ profile, setProfile, qual, setQual, onNext, onBack }) {
       </h2>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 12 }}>
-        <Input k="name" placeholder="Full name" />
-        <Input k="title" placeholder="Title" />
+        <input
+          type="text"
+          value={profile.name || ''}
+          onChange={(e) => setProfile({ ...profile, name: e.target.value })}
+          placeholder="Full name"
+          style={inputStyle}
+          onFocus={onInputFocus}
+          onBlur={onInputBlur}
+        />
+        <input
+          type="text"
+          value={profile.title || ''}
+          onChange={(e) => setProfile({ ...profile, title: e.target.value })}
+          placeholder="Title"
+          style={inputStyle}
+          onFocus={onInputFocus}
+          onBlur={onInputBlur}
+        />
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 32 }}>
-        <Input k="company" placeholder="Company" />
-        <Input k="email" placeholder="Work email" type="email" />
+        <input
+          type="text"
+          value={profile.company || ''}
+          onChange={(e) => setProfile({ ...profile, company: e.target.value })}
+          placeholder="Company"
+          style={inputStyle}
+          onFocus={onInputFocus}
+          onBlur={onInputBlur}
+        />
+        <input
+          type="email"
+          value={profile.email || ''}
+          onChange={(e) => setProfile({ ...profile, email: e.target.value })}
+          placeholder="Work email"
+          style={inputStyle}
+          onFocus={onInputFocus}
+          onBlur={onInputBlur}
+        />
       </div>
 
       <div
@@ -593,7 +618,7 @@ function StepQualifier({ profile, setProfile, qual, setQual, onNext, onBack }) {
           marginBottom: 8,
         }}
       >
-        <Eyebrow color={C.muted}>Three quick reads · Helps us frame the May room</Eyebrow>
+        <Eyebrow color={C.muted}>Three quick reads · Helps us frame the May 2027 room</Eyebrow>
       </div>
 
       {QUALIFIERS.map((q, i) => (
@@ -662,7 +687,7 @@ function StepConfirm({ champion, round, profile, onReset, isStrategic }) {
           color: C.text,
         }}
       >
-        Locked in. <span style={{ fontStyle: 'italic', color: C.amber }}>See you in May.</span>
+        Locked in. <span style={{ fontStyle: 'italic', color: C.amber }}>See you in May 2027.</span>
       </h2>
 
       {/* Call ticket */}
